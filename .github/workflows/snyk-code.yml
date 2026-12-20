@@ -11,15 +11,18 @@ permissions:
   contents: read
 
 jobs:
-  snyk-code:
-    name: Snyk Code Analysis
+  security-code:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Checkout
-      uses: actions/checkout@v7.0.1
+    - uses: actions/checkout@master
+    - uses: snyk/actions/setup@master
 
-    - name: Run Snyk to check for vulnerabilities
-      uses: snyk/actions/maven-3-jdk-21@master
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: '17'
+
+    - name: Snyk Code Analysis
+      run: snyk code test --sarif-file-output=snyk-code.sarif
       env:
         SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
